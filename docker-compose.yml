@@ -1,0 +1,14 @@
+# Optional real PostgreSQL for development: `docker compose up -d`, then set DATABASE_URL from .env.example.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ais
+      POSTGRES_PASSWORD: ais_password
+      POSTGRES_DB: ais
+    ports:
+      - "5432:5432"
+    volumes:
+      - ais_pgdata:/var/lib/postgresql/data
+volumes:
+  ais_pgdata:
